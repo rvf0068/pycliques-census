@@ -18,7 +18,7 @@ import pycliques as pc
 
 
 SOURCES = {
-    208409: "HCZTf}",
+    208409: r"HCZTf\}",
     242316: "HCrlvhz",
     248936: "HEhev^{",
     249436: "HEhff^{",
