@@ -37,6 +37,11 @@ class FreshOrderNinePhoneSearchTests(unittest.TestCase):
             discover.PHONE_CONFIRMED[255141],
             ("HEnfbzm", 3, 4),
         )
+        for index, graph6 in discover.SOURCES.items():
+            with self.subTest(mckay_index=index):
+                graph = nx.from_graph6_bytes(graph6.encode("ascii"))
+                self.assertEqual(len(graph), 9)
+                self.assertTrue(nx.is_connected(graph))
 
     def test_independent_pared_iterate_reconstruction_matches_incidence_core(self) -> None:
         # Both cases exercise the graph6-to-P1 path independently of any
