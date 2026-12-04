@@ -9,7 +9,6 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
-import os
 from pathlib import Path
 import sys
 import time
@@ -47,6 +46,7 @@ PHONE_CONFIRMED = {
 MAX_COAFFINE_ORDER = 2048
 MAX_INCIDENCE_ORDER = 1280
 MAX_INCIDENCE_GROUND = 64
+MAX_MATERIALIZED_EDGES = 350000
 
 
 class IterateBoundReached(RuntimeError):
@@ -99,7 +99,11 @@ def pared_clique_iterate(
     core = pared.core
     order = len(core)
     edges = core.number_of_edges()
-    host = core.to_networkx() if order <= MAX_COAFFINE_ORDER else None
+    host = (
+        core.to_networkx()
+        if order <= MAX_COAFFINE_ORDER and edges <= MAX_MATERIALIZED_EDGES
+        else None
+    )
     stats = {
         "raw_maximal_cliques": len(family),
         "fold_moves": len(pared.moves),
@@ -233,6 +237,8 @@ def main() -> None:
                         help="search P0 through this pared iterate (default: 4)")
     parser.add_argument("--max-cliques", type=int, default=50000,
                         help="cap maximal cliques when constructing each next iterate")
+    parser.add_argument("--max-edges", type=int, default=MAX_MATERIALIZED_EDGES,
+                        help="avoid materializing pared hosts above this edge count")
     parser.add_argument("--max-states", type=int, default=20000)
     parser.add_argument("--time-limit", type=float, default=35.0,
                         help="seconds per coaffine attempt")
@@ -248,7 +254,7 @@ def main() -> None:
 
     if args.max_depth < 0 or args.max_depth > 8:
         parser.error("--max-depth must lie between 0 and 8")
-    if args.max_cliques < 1 or args.max_states < 1 or args.time_limit <= 0:
+    if args.max_cliques < 1 or args.max_edges < 1 or args.max_states < 1 or args.time_limit <= 0:
         parser.error("search and construction bounds must be positive")
     orderings = [x.strip() for x in args.orderings.split(",") if x.strip()]
     if not orderings or any(x not in {"degree-asc", "degree-desc", "label"} for x in orderings):
@@ -282,6 +288,7 @@ def main() -> None:
         "parameters": {
             "max_depth": args.max_depth,
             "max_cliques": args.max_cliques,
+            "max_edges": args.max_edges,
             "max_states": args.max_states,
             "time_limit": args.time_limit,
             "orderings": orderings,
@@ -348,7 +355,7 @@ def main() -> None:
                     })
                     print(
                         f"  P{level}: order={stats['order']} edges={stats['edges']} "
-                        "exceeds native materialization limit",
+                        "exceeds order/edge materialization limits",
                         flush=True,
                     )
                     # The implicit incidence worker can still try this level.
@@ -387,7 +394,7 @@ def main() -> None:
                         f"states={result.states_explored} ({elapsed:.1f}s)",
                         flush=True,
                     )
-                    if result.status is pc.RetractionSearchStatus.FOUND:
+                    if result.status.name == "FOUND":
                         cert = save_certificate(
                             output, index, graph6, level, level_stats, host, result,
                             backend="coaffine-native", ordering=ordering,
@@ -396,7 +403,7 @@ def main() -> None:
                         case_status = "FOUND_RETRACTION"
                         print(f"    CERTIFICATE {cert}", flush=True)
                         break
-                    if result.status is pc.RetractionSearchStatus.EXHAUSTED:
+                    if result.status.name == "EXHAUSTED":
                         exact_no_retraction = True
                         all_limited = False
                         break
@@ -441,7 +448,7 @@ def main() -> None:
                     f"step={result.states_explored} ({elapsed:.1f}s)",
                     flush=True,
                 )
-                if result.status is pc.RetractionSearchStatus.FOUND:
+                if result.status.name == "FOUND":
                     host_for_certificate = core.to_networkx()
                     if host_for_certificate is None:
                         raise RuntimeError("could not materialize a positive incidence host")
@@ -461,7 +468,7 @@ def main() -> None:
                     case_status = "FOUND_RETRACTION"
                     print(f"    CERTIFICATE {cert}", flush=True)
                     break
-                if result.status is pc.RetractionSearchStatus.LIMIT_REACHED:
+                if result.status.name == "LIMIT_REACHED":
                     case_uncertain = True
 
             if host is None:
