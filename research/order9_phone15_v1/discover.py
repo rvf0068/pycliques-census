@@ -254,7 +254,14 @@ def main() -> None:
 
     if args.max_depth < 0 or args.max_depth > 8:
         parser.error("--max-depth must lie between 0 and 8")
-    if args.max_cliques < 1 or args.max_edges < 1 or args.max_states < 1 or args.time_limit <= 0:
+    if (
+        args.max_cliques < 1
+        or args.max_edges < 1
+        or args.max_states < 1
+        or args.time_limit <= 0
+        or args.incidence_steps < 1
+        or args.incidence_time_limit <= 0
+    ):
         parser.error("search and construction bounds must be positive")
     orderings = [x.strip() for x in args.orderings.split(",") if x.strip()]
     if not orderings or any(x not in {"degree-asc", "degree-desc", "label"} for x in orderings):
@@ -264,8 +271,8 @@ def main() -> None:
     indices = parse_indices(args.indices)
 
     output = args.output
-    if (output / "attempts.jsonl").exists() or (output / "run_manifest.json").exists():
-        parser.error(f"{output} already contains a run; choose a new --output directory")
+    if output.exists() and any(output.iterdir()):
+        parser.error(f"{output} already contains files; choose a new --output directory")
     output.mkdir(parents=True, exist_ok=True)
     attempts_path = output / "attempts.jsonl"
 
@@ -410,9 +417,7 @@ def main() -> None:
                         break
                 if found:
                     break
-                if exact_no_retraction:
-                    case_uncertain = case_uncertain
-                elif all_limited:
+                if not exact_no_retraction and all_limited:
                     case_uncertain = True
 
             # The incidence walk starts from an empty state: it is not seeded
@@ -423,6 +428,7 @@ def main() -> None:
                 and not args.no_incidence
                 and core is not None
                 and len(core) <= MAX_INCIDENCE_ORDER
+                and core.number_of_edges() <= args.max_edges
                 and len(core.base_vertices) <= MAX_INCIDENCE_GROUND
             )
             if can_try_incidence:
