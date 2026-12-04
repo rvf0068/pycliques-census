@@ -82,7 +82,7 @@ def pare_initial(graph: nx.Graph) -> tuple[nx.Graph, int]:
 
 
 def pared_clique_iterate(
-    graph: nx.Graph, *, max_cliques: int
+    graph: nx.Graph, *, max_cliques: int, max_edges: int
 ) -> tuple[pc.ImplicitCliqueGraph, nx.Graph | None, dict]:
     """Construct K(graph) by incidence and completely pare it without materializing raw K."""
     family = []
@@ -101,7 +101,7 @@ def pared_clique_iterate(
     edges = core.number_of_edges()
     host = (
         core.to_networkx()
-        if order <= MAX_COAFFINE_ORDER and edges <= MAX_MATERIALIZED_EDGES
+        if order <= MAX_COAFFINE_ORDER and edges <= max_edges
         else None
     )
     stats = {
@@ -333,7 +333,8 @@ def main() -> None:
             if level > 0:
                 try:
                     core, next_host, stats = pared_clique_iterate(
-                        host, max_cliques=args.max_cliques
+                        host, max_cliques=args.max_cliques,
+                        max_edges=args.max_edges,
                     )
                 except IterateBoundReached as exc:
                     case_uncertain = True
