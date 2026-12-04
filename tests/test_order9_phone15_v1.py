@@ -72,7 +72,9 @@ class FreshOrderNinePhoneSearchTests(unittest.TestCase):
                 )
 
     def test_direct_witness_checker_accepts_identity_retraction_of_octahedron(self) -> None:
-        matching = nx.disjoint_union_all([nx.empty_graph(2) for _ in range(3)])
+        matching = nx.Graph()
+        matching.add_nodes_from(range(6))
+        matching.add_edges_from(((0, 1), (2, 3), (4, 5)))
         octahedron = nx.complement(matching)
         pairs = ((0, 1), (2, 3), (4, 5))
         discover.verify_projection(
