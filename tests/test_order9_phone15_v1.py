@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import subprocess
 from pathlib import Path
 import sys
 import unittest
@@ -75,6 +76,21 @@ class FreshOrderNinePhoneSearchTests(unittest.TestCase):
                     {frozenset(e) for e in d1.edges()},
                     {frozenset(e) for e in v1.edges()},
                 )
+
+    def test_verifier_rejects_optimized_python_even_when_imported(self) -> None:
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "-O",
+                str(EXPERIMENT / "verify.py"),
+                "--help",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertNotEqual(completed.returncode, 0)
+        self.assertIn("python -O", completed.stderr)
 
     def test_direct_witness_checker_accepts_identity_retraction_of_octahedron(self) -> None:
         matching = nx.Graph()
