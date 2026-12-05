@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: rvf0068/pycliques-project
-          ref: codex/termux-libcxx-incidence-20261204
+          ref: 8ce9b9c38fa04afb2d42450f65814eff2d7ac8c8
           path: pycliques-project
 
       - name: Set up Python
