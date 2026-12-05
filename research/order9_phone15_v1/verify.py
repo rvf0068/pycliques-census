@@ -15,6 +15,12 @@ import sys
 import networkx as nx
 
 
+if not __debug__:
+    raise RuntimeError(
+        "Proof-critical certificate verification must not run with python -O"
+    )
+
+
 SOURCES = {
     208409: r"HCZTf\}",
     242316: "HCrlvhz",
