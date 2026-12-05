@@ -26,9 +26,9 @@ The following three cases have already been reproduced on the phone and are **ex
 
 | McKay index | graph6 | Existing phone result |
 |---:|---|---|
-| 249576 | \`HEhfvzu\` | \(P_4(G)\to O_{17}\) |
-| 251628 | \`HEhvVn{\` | \(P_4(G)\to O_{20}\) |
-| 260040 | \`HQyvex}\` | \(P_4(G)\to O_{22}\) |
+| 249576 | `HEhfvzu` | \(P_4(G)\to O_{17}\) |
+| 251628 | `HEhvVn{` | \(P_4(G)\to O_{20}\) |
+| 260040 | `HQyvex}` | \(P_4(G)\to O_{22}\) |
 
 Here \(P_0(G)\) is the initial completely pared graph, and each next level is formed by taking a clique graph and completely paring it. The runner's incidence paring is a valid sequence of dominated-vertex folds; the precise labeled core is recorded by its edge digest.
 
