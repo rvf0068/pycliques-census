@@ -26,11 +26,11 @@ The 15 inputs are:
 
 The following three cases have already been reproduced on the phone and are **excluded** from this batch:
 
-| McKay index | graph6 | Existing phone result |
+| McKay index | graph6 | Independently verified phone retraction |
 |---:|---|---|
-| 249576 | `HEhfvzu` | \(P_4(G)\to O_{17}\) |
-| 251628 | `HEhvVn{` | \(P_4(G)\to O_{20}\) |
-| 260040 | `HQyvex}` | \(P_4(G)\to O_{22}\) |
+| 248687 | `HEher^{` | \(K^3(G)\to O_4\) |
+| 250693 | `HEhutzm` | \(K^3(G)\to O_4\) |
+| 255141 | `HEnfbzm` | \(K^3(G)\to O_4\) |
 
 Here \(P_0(G)\) is the initial completely pared graph, and each next level is formed by taking a clique graph and completely paring it. The runner's incidence paring is a valid sequence of dominated-vertex folds; the precise labeled core is recorded by its edge digest.
 
@@ -79,7 +79,7 @@ After reviewing the pilot's memory, time, logs, and certificates, run the other 
 ```bash
 python research/order9_phone15_v1/discover.py \
   --compiler clang++ \
-  --indices 242316,248687,248936,249436,249574,250693,250814,251759,251902,252075,254369,255141,260910 \
+  --indices 242316,248936,249436,249574,249576,250814,251628,251759,251902,252075,254369,260040,260910 \
   --output runs/order9_phone15_remaining
 python research/order9_phone15_v1/verify.py \
   --certificates runs/order9_phone15_remaining/certificates
