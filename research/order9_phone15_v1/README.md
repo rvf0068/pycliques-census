@@ -48,16 +48,14 @@ The scripts keep attempts and certificates in the selected output directory; the
 
 ## Termux setup
 
-Use the current `pycliques-project` checkout containing the libc++ portability change from the companion PR. In Termux, the incidence walker should be compiled with Clang:
+Use the current `pycliques-project` checkout containing the libc++ portability change from the companion PR. In Termux:
 
 ```bash
 pkg install clang python
 python -m pip install -e /path/to/pycliques-project/packages/pycliques
-CXX=clang++ python -m pycliques.octahedral_coaffine_native --build
-CXX=clang++ python -m pycliques.octahedral_incidence_native --build
 ```
 
-The C++17 incidence source now uses standard `bitset::test` iteration when `__GLIBCXX__` is unavailable (as with Android libc++); GCC/libstdc++ retains its optimized bit-scan path. Compilation remains explicit.
+The discovery runner explicitly builds both native workers when a run starts. Pass `--compiler clang++` on each discovery command below so that the incidence worker is compiled with Termux's Clang/libc++. The C++17 source uses standard `bitset::test` iteration when `__GLIBCXX__` is unavailable; GCC/libstdc++ retains its optimized bit-scan path. Compilation is explicit, never triggered by importing `pycliques`.
 
 ## Staged run
 
