@@ -20,27 +20,27 @@ import pycliques as pc
 SOURCES = {
     208409: r"HCZTf\}",
     242316: "HCrlvhz",
+    248687: "HEher^{",
     248936: "HEhev^{",
     249436: "HEhff^{",
     249574: "HEhfvx}",
-    249576: "HEhfvzu",
+    250693: "HEhutzm",
     250814: "HEhuvzm",
-    251628: "HEhvVn{",
     251759: "HEhvtzm",
     251902: "HEhvvzm",
     252075: "HEh~dzm",
     253650: "HEjer~{",
     254369: "HEjfvx}",
-    260040: "HQyvex}",
+    255141: "HEnfbzm",
     260910: "HUZvvzu",
 }
 
-# These are the three positive phone results already reported by the user.
-# They are recorded for bookkeeping and are deliberately not search inputs.
+# These three graphs have already been reproduced on the phone.
+# They are excluded from this fresh-discovery batch.
 PHONE_CONFIRMED = {
-    248687: ("HEher^{", 3, 4),
-    250693: ("HEhutzm", 3, 4),
-    255141: ("HEnfbzm", 3, 4),
+    249576: ("HEhfvzu", 4, 17),
+    251628: ("HEhvVn{", 4, 20),
+    260040: ("HQyvex}", 4, 22),
 }
 
 MAX_COAFFINE_ORDER = 2048
