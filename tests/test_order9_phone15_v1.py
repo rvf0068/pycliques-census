@@ -57,6 +57,14 @@ class FreshOrderNinePhoneSearchTests(unittest.TestCase):
                 self.assertTrue(nx.is_connected(graph))
 
     def test_independent_pared_iterate_reconstruction_matches_incidence_core(self) -> None:
+        # The repository-wide historical smoke suite intentionally installs
+        # the older census dependency pin. The dedicated phone-search workflow
+        # installs the newer revision that provides ImplicitCliqueGraph.
+        if not hasattr(discover.pc, "ImplicitCliqueGraph"):
+            self.skipTest(
+                "requires the dedicated phone-search pycliques revision"
+            )
+
         # Both cases exercise the graph6-to-P1 path independently of any
         # octahedral search or historical retraction certificate.
         for index in (208409, 253650):
