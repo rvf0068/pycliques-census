@@ -6,6 +6,8 @@ This experiment is deliberately separate from the historical proof archives. Eac
 
 The 15 inputs are:
 
+| McKay index | graph6 |
+|---:|---|
 | 208409 | `HCZTf\}` |
 | 242316 | `HCrlvhz` |
 | 248687 | `HEher^{` |
