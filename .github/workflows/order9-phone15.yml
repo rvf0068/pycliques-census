@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: rvf0068/pycliques-project
-          ref: 102828fb85b7fe32aae420b8ccc2f330362a86ad
+          ref: 8ce9b9c38fa04afb2d42450f65814eff2d7ac8c8
           path: pycliques-project
 
       - name: Set up Python
