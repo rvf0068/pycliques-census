@@ -37,17 +37,17 @@ class FreshOrderNinePhoneSearchTests(unittest.TestCase):
         self.assertEqual(
             discover.PHONE_CONFIRMED,
             {
-                249576: ("HEhfvzu", 4, 17),
-                251628: ("HEhvVn{", 4, 20),
-                260040: ("HQyvex}", 4, 22),
+                248687: ("HEher^{", 3, 4),
+                250693: ("HEhutzm", 3, 4),
+                255141: ("HEnfbzm", 3, 4),
             },
         )
         self.assertEqual(
             set(discover.SOURCES),
             {
-                208409, 242316, 248687, 248936, 249436,
-                249574, 250693, 250814, 251759, 251902,
-                252075, 253650, 254369, 255141, 260910,
+                208409, 242316, 248936, 249436, 249574,
+                249576, 250814, 251628, 251759, 251902,
+                252075, 253650, 254369, 260040, 260910,
             },
         )
         for index, graph6 in discover.SOURCES.items():
