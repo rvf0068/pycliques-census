@@ -48,6 +48,8 @@ The scripts keep attempts and certificates in the selected output directory; the
 
 ## Termux setup
 
+The focused census workflow pins its `pycliques-project` checkout to immutable commit `8ce9b9c38fa04afb2d42450f65814eff2d7ac8c8`, which includes the reviewed libc++ compile-and-walk check. Update that SHA deliberately when changing the dependency.
+
 Use the current `pycliques-project` checkout containing the libc++ portability change from the companion PR. In Termux:
 
 ```bash
