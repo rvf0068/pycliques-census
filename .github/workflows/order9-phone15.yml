@@ -1,0 +1,55 @@
+name: Fresh order-nine phone search checks
+
+on:
+  pull_request:
+    paths:
+      - "research/order9_phone15_v1/**"
+      - "tests/test_order9_phone15_v1.py"
+      - ".github/workflows/order9-phone15.yml"
+  push:
+    branches:
+      - "codex/order9-fresh-phone15-20261204"
+    paths:
+      - "research/order9_phone15_v1/**"
+      - "tests/test_order9_phone15_v1.py"
+      - ".github/workflows/order9-phone15.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out census repository
+        uses: actions/checkout@v4
+
+      - name: Check out pycliques implementation
+        uses: actions/checkout@v4
+        with:
+          repository: rvf0068/pycliques-project
+          ref: 8ce9b9c38fa04afb2d42450f65814eff2d7ac8c8
+          path: pycliques-project
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install networkx==3.6.1
+          python -m pip install -e pycliques-project/packages/pycliques
+
+      - name: Compile experiment scripts
+        run: |
+          python -m py_compile \
+            research/order9_phone15_v1/discover.py \
+            research/order9_phone15_v1/verify.py \
+            tests/test_order9_phone15_v1.py
+
+      - name: Test manifest and independent iterate construction
+        run: |
+          python -m unittest discover \
+            -s tests -p 'test_order9_phone15_v1.py' -v
