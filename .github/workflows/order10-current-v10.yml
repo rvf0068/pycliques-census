@@ -41,7 +41,7 @@ jobs:
             homotopy_order_10.tsv historical/ history/ runs/ reports/ \
             config/ scripts/ postpasses/
           git diff --exit-code "$BASE_SHA" HEAD -- \
-            tests/ ':(exclude)tests/test_current_root_index.py' \\
+            tests/ ':(exclude)tests/test_current_root_index.py' \
             ':(exclude)tests/test_order9_phone15_v1.py'
           # New research version folders are append-only; no edits or
           # deletions of already merged mathematical proof archives.
