@@ -48,13 +48,15 @@ The scripts keep attempts and certificates in the selected output directory; the
 
 ## Termux setup
 
-The focused census workflow pins its `pycliques-project` checkout to immutable commit `8ce9b9c38fa04afb2d42450f65814eff2d7ac8c8`, which includes the reviewed libc++ compile-and-walk check. Update that SHA deliberately when changing the dependency.
+The focused census workflow and the Termux instructions use the immutable, merged `pycliques-project` commit `102828fb85b7fe32aae420b8ccc2f330362a86ad`. This revision includes the public `ImplicitCliqueGraph` export required by the discovery runner and the reviewed libc++ portability change. The historical census bootstrap pin in `config/pycliques_commit.txt` is intentionally separate: it is part of the provenance of frozen census results and must not be changed for this experiment.
 
-Use the current `pycliques-project` checkout containing the libc++ portability change from the companion PR. In Termux:
+In Termux, install this exact revision:
 
 ```bash
 pkg install clang python
-python -m pip install -e /path/to/pycliques-project/packages/pycliques
+git clone https://github.com/rvf0068/pycliques-project.git
+git -C pycliques-project checkout --detach 102828fb85b7fe32aae420b8ccc2f330362a86ad
+python -m pip install -e pycliques-project/packages/pycliques
 ```
 
 The discovery runner explicitly builds both native workers when a run starts. Pass `--compiler clang++` on each discovery command below so that the incidence worker is compiled with Termux's Clang/libc++. The C++17 source uses standard `bitset::test` iteration when `__GLIBCXX__` is unavailable; GCC/libstdc++ retains its optimized bit-scan path. Compilation is explicit, never triggered by importing `pycliques`.
