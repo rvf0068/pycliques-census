@@ -62,10 +62,11 @@ The discovery runner explicitly builds both native workers when a run starts. Pa
 Start with the two pilot graphs:
 
 ```bash
-python research/order9_phone15_v1/discover.py \\
-  --indices 208409,253650 \\
+python research/order9_phone15_v1/discover.py \
+  --compiler clang++ \
+  --indices 208409,253650 \
   --output runs/order9_phone15_pilot
-python research/order9_phone15_v1/verify.py \\
+python research/order9_phone15_v1/verify.py \
   --certificates runs/order9_phone15_pilot/certificates
 ```
 
@@ -74,10 +75,11 @@ The pilot uses \(P_0\) through \(P_4\), up to 20,000 coaffine states and 35 seco
 After reviewing the pilot's memory, time, logs, and certificates, run the other 13:
 
 ```bash
-python research/order9_phone15_v1/discover.py \\
-  --indices 242316,248936,249436,249574,249576,250814,251628,251759,251902,252075,254369,260040,260910 \\
+python research/order9_phone15_v1/discover.py \
+  --compiler clang++ \
+  --indices 242316,248936,249436,249574,249576,250814,251628,251759,251902,252075,254369,260040,260910 \
   --output runs/order9_phone15_remaining
-python research/order9_phone15_v1/verify.py \\
+python research/order9_phone15_v1/verify.py \
   --certificates runs/order9_phone15_remaining/certificates
 ```
 
