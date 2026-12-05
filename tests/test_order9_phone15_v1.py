@@ -35,8 +35,20 @@ class FreshOrderNinePhoneSearchTests(unittest.TestCase):
         self.assertTrue(set(discover.SOURCES).isdisjoint(discover.PHONE_CONFIRMED))
         self.assertEqual(len(set(discover.SOURCES.values())), 15)
         self.assertEqual(
-            discover.PHONE_CONFIRMED[255141],
-            ("HEnfbzm", 3, 4),
+            discover.PHONE_CONFIRMED,
+            {
+                249576: ("HEhfvzu", 4, 17),
+                251628: ("HEhvVn{", 4, 20),
+                260040: ("HQyvex}", 4, 22),
+            },
+        )
+        self.assertEqual(
+            set(discover.SOURCES),
+            {
+                208409, 242316, 248687, 248936, 249436,
+                249574, 250693, 250814, 251759, 251902,
+                252075, 253650, 254369, 255141, 260910,
+            },
         )
         for index, graph6 in discover.SOURCES.items():
             with self.subTest(mckay_index=index):
