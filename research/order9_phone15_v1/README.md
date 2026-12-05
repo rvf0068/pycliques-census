@@ -10,18 +10,18 @@ The 15 inputs are:
 |---:|---|
 | 208409 | `HCZTf\}` |
 | 242316 | `HCrlvhz` |
-| 248687 | `HEher^{` |
 | 248936 | `HEhev^{` |
 | 249436 | `HEhff^{` |
 | 249574 | `HEhfvx}` |
-| 250693 | `HEhutzm` |
+| 249576 | `HEhfvzu` |
 | 250814 | `HEhuvzm` |
+| 251628 | `HEhvVn{` |
 | 251759 | `HEhvtzm` |
 | 251902 | `HEhvvzm` |
 | 252075 | `HEh~dzm` |
 | 253650 | `HEjer~{` |
 | 254369 | `HEjfvx}` |
-| 255141 | `HEnfbzm` |
+| 260040 | `HQyvex}` |
 | 260910 | `HUZvvzu` |
 
 The following three cases have already been reproduced on the phone and are **excluded** from this batch:
